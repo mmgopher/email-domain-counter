@@ -24,7 +24,7 @@ func readOptions() *Options {
 	flag.StringVar(&opts.path, "path", "customers.csv", "Name of the input file.")
 	flag.StringVar(&opts.outFile, "outFile", "", "Name of the output file. If empty stdout is used.")
 	flag.BoolVar(&opts.verbose, "verbose", false, "Verbose output.")
-	flag.StringVar(&opts.csvSeparator, "csvSeparator", ",", "CSV separator. Example: \";\", \",\", \"|\".")
+	flag.StringVar(&opts.csvSeparator, "csvSeparator", ",", "Fields separator. Example: \";\", \",\", \"|\".")
 	flag.BoolVar(&opts.sortDescending, "sortDescending", false, "Sort descending.")
 	flag.Parse()
 	return opts

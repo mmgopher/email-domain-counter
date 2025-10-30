@@ -91,6 +91,27 @@ func TestImporWithPipeDelimiterReverseOrder(t *testing.T) {
 	}
 }
 
+func TestImportDataSortDifferentOrder(t *testing.T) {
+	sortedDomains := []string{
+		"360.cn", "acquirethisname.com", "blogtalkradio.com",
+		"chicagotribune.com", "cnet.com", "cyberchimps.com",
+		"github.io", "hubpages.com", "rediff.com", "statcounter.com",
+	}
+	// Email column is in the last position
+	path := "./test_data_different_order.csv"
+	importer := NewCustomerImporterCSV(path)
+	data, err := importer.ImportDomainData()
+	if err != nil {
+		t.Error(err)
+	}
+	require.NotNil(t, data)
+	for i, v := range data {
+		if v.Domain != sortedDomains[i] {
+			t.Errorf("data not sorted properly. mismatch:\nhave: %v\nwant: %v", v.Domain, sortedDomains[i])
+		}
+	}
+}
+
 func BenchmarkImportDomainData(b *testing.B) {
 	b.StopTimer()
 	path := "./benchmark10k.csv"

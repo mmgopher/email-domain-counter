@@ -1,12 +1,42 @@
-# Interview Task
+# Email domain counter
 
-Package ```customerimporter``` reads from a CSV file and returns a sorted (data
-structure of your choice) of email domains along with the number of customers
+Package ```importer``` reads from a CSV file and returns a sorted data of email domains along with the number of customers
 with e-mail addresses for each domain. 
 
-* Initialise a new git repository and commit your changes.
-* Fix/Extend the project so that it runs from the CLI and output the sorted domains to the terminal or to a file. 
-* Any errors should be logged and handled.
-* Tests should pass.
-* Performance matters (this is only ~3k lines, but could be 1m lines or run on a small machine).
-* You are free to refactor/create anything the demonstrates how you build code.
+Package ```exporter``` export data in requested format. Currently only `csv` format is supported 
+
+## Requirements
+To build the application it is required to have:
+ - Go 1.25 installed
+
+
+## Executable 
+To build the application call the command:
+> make build
+
+To check the all available execution flags call:
+
+> ./bin/domain-counter --help
+
+**Usage of the application:**
+
+  - `csvSeparator` string
+        Fields separator. Example: ";", ",", "|". (default ",")
+  - `outFile` string
+        Name of the output file. If empty stdout is used.
+  - `path` string
+        Name of the input file. (default "customers.csv")
+  - `sortDescending`
+        Sort descending. Default is false
+  - `verbose`
+        Verbose output. Default is false
+
+## Tests
+
+### Unit tests
+To start unit tests please call the command:
+> make go_test_unit
+
+### Benchark tests
+To start benchark tests please call the command:
+> make go_test_bench
